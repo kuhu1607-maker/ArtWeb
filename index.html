@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtWorks | Hand-Painted Madhubani &amp; Fine Art</title>
+  <meta name="description" content="Original hand-painted Mithila (Madhubani) paintings, Kohbar artworks, devotional canvases, and fine art ink studies. Available for purchase and custom commissions." />
+  <meta property="og:title" content="ArtWorks | Hand-Painted Madhubani &amp; Fine Art" />
+  <meta property="og:description" content="Explore original Mithila paintings, Kachni &amp; Bharni works, and custom hand-painted commissions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/Kohbar.jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2d19'/%3E%3Ctext x='50%25' y='56%25' font-family='Georgia,serif' font-size='36' fill='%23fdf1dc' text-anchor='middle' dominant-baseline='middle'%3EA%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-color: #fdf1dc;
+      --surface-color: #f6e6c8;
+      --surface-elevated: #fff8eb;
+      --text-color: #241911;
+      --muted-text: #5c4938;
+      --border-color: #d8c29d;
+      --accent-color: #8c2d19;
+      --accent-hover: #6e2111;
+      --gold-accent: #b88435;
+      --shadow-soft: 0 14px 34px rgba(36, 25, 17, 0.08);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+    }
+
+    body.dark-mode {
+      --bg-color: #16120f;
+      --surface-color: #221c17;
+      --surface-elevated: #2b231d;
+      --text-color: #f5ebd8;
+      --muted-text: #cbb99e;
+      --border-color: #3d332a;
+      --accent-color: #d47a56;
+      --accent-hover: #e58f6c;
+      --gold-accent: #c89b52;
+      --shadow-soft: 0 16px 38px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--bg-color);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(184, 132, 53, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(140, 45, 25, 0.07), transparent 40%);
+      color: var(--text-color);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 950;
+      opacity: 0.035;
+      background-image: radial-gradient(currentColor 0.6px, transparent 0.6px);
+      background-size: 4px 4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: color-mix(in srgb, var(--bg-color) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.95rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .menu-toggle {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .menu-toggle span {
+      width: 18px;
+      height: 1.8px;
+      background-color: currentColor;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text-color);
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-size: 0.93rem;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent-color);
+    }
+
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background-color: var(--surface-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .theme-toggle svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 1100;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 295px;
+      max-width: 85vw;
+      height: 100vh;
+      background-color: var(--surface-color);
+      border-right: 1px solid var(--border-color);
+      border-top-right-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+      padding: 1.5rem;
+      z-index: 1200;
+      transform: translateX(-100%);
+      transition: transform 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .nav-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .drawer-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted-text);
+      margin-top: 0.65rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .drawer-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.85rem;
+      font-family: 'Lora', serif;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active {
+      background-color: var(--bg-color);
+      border-color: var(--border-color);
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    .hero {
+      max-width: 1360px;
+      margin: 2rem auto 0;
+      padding: 0 5%;
+    }
+
+    .hero-panel {
+      background: linear-gradient(135deg, var(--surface-elevated), var(--surface-color));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      outline: 1px solid color-mix(in srgb, var(--gold-accent) 45%, transparent);
+      outline-offset: -8px;
+      padding: clamp(2rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (max-width: 920px) {
+      .hero-panel { grid-template-columns: 1fr; }
+    }
+
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent-color);
+      font-weight: 500;
+    }
+
+    .hero-copy {
+      color: var(--muted-text);
+      font-size: 1.02rem;
+      max-width: 56ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background-color: var(--accent-color);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.78rem 1.45rem;
+      font-size: 0.94rem;
+      border: 1px solid var(--accent-color);
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .ghost-btn {
+      background: transparent;
+      color: var(--text-color);
+      text-decoration: none;
+      padding: 0.78rem 1.35rem;
+      font-size: 0.94rem;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .ghost-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .hero-spotlight {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .spotlight-tile {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-color);
+      padding: 0.45rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .spotlight-tile:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-color);
+    }
+
+    .spotlight-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    .spotlight-caption {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.45rem;
+      text-align: center;
+      color: var(--text-color);
+    }
+
+    .marquee-section {
+      max-width: 1360px;
+      margin: 2rem auto 0;
+      padding: 0 5%;
+    }
+
+    .marquee-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .marquee-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    .marquee-hint {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      font-style: italic;
+    }
+
+    .marquee-container {
+      overflow: hidden;
+      position: relative;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      width: max-content;
+      animation: scrollLeft 30s linear infinite;
+    }
+
+    .marquee-container:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-item {
+      width: 145px;
+      flex-shrink: 0;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.35rem;
+      cursor: pointer;
+      transform: scale(1);
+      transform-origin: center center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+      z-index: 1;
+    }
+
+    .marquee-item.center-zoom {
+      transform: scale(1.15);
+      z-index: 3;
+    }
+
+    .marquee-item:hover {
+      transform: scale(1.18) translateY(-3px);
+      z-index: 4;
+    }
+
+    .marquee-item img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    .marquee-item-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 0.35rem;
+      color: var(--text-color);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .craft-strip {
+      max-width: 1360px;
+      margin: 2.25rem auto 0;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 780px) {
+      .craft-strip { grid-template-columns: 1fr; }
+    }
+
+    .craft-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .craft-step {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-color);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .craft-card h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .craft-card p {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 3rem 5% 1rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .active-section-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-color);
+    }
+
+    .section-sub {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      margin-top: 0.25rem;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input,
+    .sort-select {
+      background-color: var(--surface-elevated);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.48rem 0.95rem;
+      font-family: 'Lora', serif;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .search-input:focus,
+    .sort-select:focus {
+      border-color: var(--accent-color);
+    }
+
+    .filter-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .view-toggle-group {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 0.45rem 0.95rem;
+      font-family: 'Lora', serif;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .view-toggle-group .btn {
+      border-radius: var(--radius-sm);
+    }
+
+    .btn.active, .btn:hover {
+      background-color: var(--text-color);
+      color: var(--bg-color);
+      border-color: var(--text-color);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.65rem;
+    }
+
+    .gallery-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.3rem;
+    }
+
+    @media (max-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .gallery-grid, .gallery-grid.two-col { grid-template-columns: 1fr; }
+      nav a { display: none; }
+    }
+
+    .art-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.65rem 0.95rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .art-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    }
+
+    .art-card.hidden {
+      display: none;
+    }
+
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.8rem;
+      position: relative;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .art-card:hover .img-frame img {
+      transform: scale(1.04);
+    }
+
+    .img-missing-note {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted-text);
+    }
+
+    .img-frame.broken .img-missing-note {
+      display: flex;
+    }
+
+    .art-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-color);
+      padding: 0 0.2rem;
+    }
+
+    .art-medium {
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      padding: 0.18rem 0.2rem 0;
+    }
+
+    .art-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.45rem;
+      padding: 0 0.2rem;
+    }
+
+    .art-meta {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--accent-color);
+    }
+
+    .archive-badge {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      color: var(--muted-text);
+      background-color: var(--surface-color);
+    }
+
+    .about-section,
+    .lineage-section,
+    .commission-section {
+      margin-top: 4.5rem;
+      padding: 3.75rem 5%;
+      background-color: var(--surface-color);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .lineage-section {
+      margin-top: 0;
+      background-color: var(--bg-color);
+    }
+
+    .commission-section {
+      margin-top: 0;
+      background-color: var(--surface-color);
+    }
+
+    .about-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    .artist-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.5rem;
+      background-color: var(--surface-elevated);
+    }
+
+    .about-content h2,
+    .lineage-header h2,
+    .commission-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.4rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .about-content p,
+    .lineage-header p,
+    .commission-header p {
+      color: var(--muted-text);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .lineage-inner,
+    .commission-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .lineage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 1.75rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 768px) {
+      .lineage-grid { grid-template-columns: 1fr; }
+    }
+
+    .lineage-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lineage-role {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-color);
+      font-weight: 600;
+    }
+
+    .lineage-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      line-height: 1.15;
+    }
+
+    .lineage-handle {
+      font-size: 0.95rem;
+      color: var(--text-color);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-color);
+      width: fit-content;
+      padding-bottom: 0.1rem;
+    }
+
+    .lineage-handle:hover {
+      color: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    .lineage-card p {
+      color: var(--muted-text);
+      font-size: 0.98rem;
+    }
+
+    .lineage-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: auto;
+      padding-top: 0.5rem;
+    }
+
+    .commission-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .commission-header p {
+      max-width: 58ch;
+      margin: 0 auto;
+    }
+
+    .commission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 780px) {
+      .commission-grid { grid-template-columns: 1fr; }
+    }
+
+    .commission-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+
+    .commission-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .commission-card p {
+      font-size: 0.92rem;
+      color: var(--muted-text);
+    }
+
+    .commission-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.82);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      z-index: 1300;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      max-width: 940px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+    }
+
+    @media (max-width: 720px) {
+      .modal-content { grid-template-columns: 1fr; }
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      background-color: var(--surface-color);
+      padding: 0.9rem;
+      display: block;
+      border-radius: var(--radius-md);
+      cursor: zoom-in;
+    }
+
+    .modal-details {
+      padding: 2.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-nav-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-nav-btn {
+      background: var(--surface-color);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-family: 'Lora', serif;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .modal-nav-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .modal-details h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-specs {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-desc {
+      margin-bottom: 1.5rem;
+      font-size: 0.96rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .insta-cta {
+      display: inline-block;
+      background-color: var(--accent-color);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.78rem 1.3rem;
+      text-align: center;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      transition: background-color 0.2s;
+      width: fit-content;
+    }
+
+    .insta-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .copy-btn {
+      background: transparent;
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 0.74rem 1.15rem;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1500;
+      padding: 1rem;
+      overflow: auto;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-overlay img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .lightbox-overlay.zoomed img {
+      transform: scale(2);
+      cursor: zoom-out;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      font-size: 1.9rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .mail-float {
+      position: fixed;
+      bottom: 92px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      text-decoration: none;
+      z-index: 900;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .mail-float:hover {
+      transform: scale(1.08);
+      background-color: var(--accent-hover);
+    }
+
+    .instagram-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      text-decoration: none;
+      z-index: 900;
+      transition: transform 0.2s;
+    }
+
+    .instagram-float:hover {
+      transform: scale(1.08);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 5%;
+      font-size: 0.88rem;
+      color: var(--muted-text);
+    }
+
+    /* Soft Glass/Paper Blending */
+    .hero-panel,
+    .craft-card,
+    .art-card,
+    .lineage-card,
+    .commission-card,
+    .modal-content {
+      border-color: color-mix(in srgb, var(--border-color) 55%, transparent);
+      box-shadow: 0 12px 30px rgba(36, 25, 17, 0.06);
+      backdrop-filter: blur(6px);
+    }
+
+    body.dark-mode .hero-panel,
+    body.dark-mode .craft-card,
+    body.dark-mode .art-card,
+    body.dark-mode .lineage-card,
+    body.dark-mode .commission-card,
+    body.dark-mode .modal-content {
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .img-frame {
+      border-color: color-mix(in srgb, var(--border-color) 45%, transparent);
+    }
+
+    .art-card:hover {
+      box-shadow: 0 18px 38px rgba(184, 132, 53, 0.14);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0.75rem 4%; }
+      .brand { font-size: 1.5rem; }
+      .hero { margin-top: 1.1rem; padding: 0 4%; }
+      .hero-panel { padding: 1.4rem 1.15rem; gap: 1.4rem; outline-offset: -5px; }
+      .hero h1 { font-size: 2.05rem; }
+      .hero-copy { font-size: 0.94rem; margin-bottom: 1.25rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .primary-btn,
+      .hero-actions .ghost-btn { text-align: center; width: 100%; }
+      .hero-spotlight { gap: 0.5rem; }
+      .spotlight-tile { padding: 0.3rem; }
+      .spotlight-caption { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .marquee-item { width: 122px; }
+      .marquee-item img { height: 140px; }
+      .toolbar-right { width: 100%; }
+      .search-input { width: 100%; }
+      .sort-select { flex: 1; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+      .gallery-grid.two-col { grid-template-columns: 1fr; gap: 1.25rem; }
+      .art-card { padding: 0.45rem 0.45rem 0.7rem; }
+      .art-title { font-size: 1.05rem; }
+      .art-medium { font-size: 0.74rem; }
+      .art-meta-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+      .modal-overlay { padding: 0.75rem; }
+      .modal-details { padding: 1.35rem 1.15rem 1.6rem; }
+      .modal-details h3 { font-size: 1.6rem; }
+      .modal-actions .insta-cta,
+      .modal-actions .copy-btn { width: 100%; text-align: center; }
+      .mail-float,
+      .instagram-float { width: 46px; height: 46px; right: 14px; }
+      .instagram-float { bottom: 16px; }
+      .mail-float { bottom: 70px; }
+    }
+    /* Soft Glass/Paper Blending — border-only, warm shadow, no card blur */
+.hero-panel,
+.craft-card,
+.art-card,
+.lineage-card,
+.commission-card,
+.modal-content {
+  border: 1px solid rgba(184, 132, 53, 0.22);
+  box-shadow: 0 10px 26px rgba(36, 25, 17, 0.06), 0 0 0 1px rgba(255, 248, 235, 0.45) inset;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.dark-mode .hero-panel,
+body.dark-mode .craft-card,
+body.dark-mode .art-card,
+body.dark-mode .lineage-card,
+body.dark-mode .commission-card,
+body.dark-mode .modal-content {
+  border: 1px solid rgba(200, 155, 82, 0.18);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(245, 235, 216, 0.05) inset;
+}
+
+.img-frame {
+  border: 1px solid rgba(184, 132, 53, 0.16);
+  box-shadow: inset 0 0 18px rgba(36, 25, 17, 0.06);
+}
+
+.art-card:hover {
+  border-color: rgba(184, 132, 53, 0.42);
+  box-shadow: 0 14px 30px rgba(184, 132, 53, 0.14);
+}
+  </style>
+</head>
+<body class="dark-mode">
+
+  <header>
+    <div class="header-left">
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="Open Sections Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a href="#" class="brand">ArtWorks</a>
+    </div>
+    <nav>
+      <a href="#gallery">Gallery</a>
+      <a href="#lineage">Family &amp; Lineage</a>
+      <a href="#commissions">Commissions</a>
+      <a href="#about">About Me</a>
+      <button id="soundToggle" class="theme-toggle" type="button" aria-label="Toggle Soft Flute Sound" title="Soft Flute Sound (Default Off)" aria-pressed="false">
+        <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch Theme" title="Toggle Dark/Cream Mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Sections Navigation">
+    <div class="drawer-header">
+      <span class="drawer-title">Sections</span>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <div class="drawer-label">Collections</div>
+    <button class="drawer-item active" type="button" data-filter="all" data-label="All Works">All Works</button>
+    <button class="drawer-item" type="button" data-filter="mithila painting" data-label="Mithila Paintings">Mithila Paintings</button>
+    <button class="drawer-item" type="button" data-filter="fine arts" data-label="Fine Arts">Fine Arts</button>
+    <button class="drawer-item" type="button" data-filter="RadhaKrishna" data-label="RadhaKrishna">RadhaKrishna</button>
+    <button class="drawer-item" type="button" data-filter="Personal Collection" data-label="Personal Collection">Personal Collection</button>
+
+    <div class="drawer-label">Page</div>
+    <a class="drawer-item drawer-close-link" href="#lineage">Family &amp; Lineage</a>
+    <a class="drawer-item drawer-close-link" href="#commissions">Commissions &amp; Custom Orders</a>
+    <a class="drawer-item drawer-close-link" href="#about">About the Artist</a>
+  </aside>
+
+  <section class="hero" aria-label="Studio Introduction">
+    <div class="hero-panel">
+      <div>
+        <div class="hero-kicker">Mithila Heritage &bull; Contemporary Originals</div>
+        <h1>Hand-painted stories in <em>Kachni, Bharni</em> &amp; colours.</h1>
+        <p class="hero-copy">
+          Original Madhubani compositions, devotional canvases, and archival sketchbooks passed down through generations—crafted by hand and available for commission or collection via Instagram DM.
+        </p>
+        <div class="hero-actions">
+          <a href="#gallery" class="primary-btn">Explore Collection</a>
+          <a href="https://www.instagram.com/_kuhu_1607/" target="_blank" rel="noopener noreferrer" class="ghost-btn">DM @_kuhu_1607</a>
+        </div>
+      </div>
+
+      <div class="hero-spotlight">
+        <div class="spotlight-tile" data-open-title="Dorayaki Joy">
+          <img src="images/Dorayaki Joy.jpeg" alt="Dorayaki Joy" />
+          <div class="spotlight-caption">Dorayaki Joy</div>
+        </div>
+        <div class="spotlight-tile" data-open-title="RadhaKrishna">
+          <img src="images/RadhaKrishna.jpeg" alt="RadhaKrishna Canvas" />
+          <div class="spotlight-caption">RadhaKrishna</div>
+        </div>
+        <div class="spotlight-tile" data-open-title="Monochrome Maach Raas">
+          <img src="images/maach raas.jpeg" alt="Monochrome Maach Raas" />
+          <div class="spotlight-caption">Maach Raas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="marquee-section" aria-label="Featured Highlights">
+    <div class="marquee-header">
+      <span class="marquee-label">Highlights &amp; Featured</span>
+      <span class="marquee-hint">Center zooms briefly &bull; Hover to pause &bull; Click to view</span>
+    </div>
+    <div class="marquee-container" id="marqueeContainer">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </section>
+
+  <section class="craft-strip" aria-label="Mithila Technique">
+    <div class="craft-card">
+      <div class="craft-step">01 &bull; Structure</div>
+      <h2>Kachni Line-Work</h2>
+      <p>Fine nib and ink hatching that builds sacred geometry, borders, and expressive contours.</p>
+    </div>
+    <div class="craft-card">
+      <div class="craft-step">02 &bull; Depth</div>
+      <h2>Bharni Fill</h2>
+      <p>Layered pigment and color blocks balancing heritage motifs with modern tonal harmony.</p>
+    </div>
+    <div class="craft-card">
+      <div class="craft-step">03 &bull; Preservation</div>
+      <h2>Archival Finishing</h2>
+      <p>Signed hand-drawn originals on handmade paper, toned sketchbooks, and canvas.</p>
+    </div>
+  </section>
+
+  <main class="container" id="gallery">
+    <div class="controls-bar">
+      <div>
+        <h1 class="active-section-heading" id="activeSectionHeading">All Works</h1>
+        <p class="section-sub" id="sectionCount">40 hand-painted &amp; drawn works</p>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" id="searchInput" class="search-input" placeholder="Search title or medium..." aria-label="Search artworks" />
+        <select id="sortSelect" class="sort-select" aria-label="Sort artworks">
+          <option value="default">Order: Curated</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="title">Title: A–Z</option>
+        </select>
+        <div class="view-toggle-group">
+          <button class="btn active" type="button" id="view4Col">4-Col</button>
+          <button class="btn" type="button" id="view2Col">2-Col</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-toolbar">
+      <div class="pill-row" id="quickFilterPills">
+        <button class="btn active" type="button" data-filter="all" data-label="All Works">All Works</button>
+        <button class="btn" type="button" data-filter="mithila painting" data-label="Mithila Paintings">Mithila Paintings</button>
+        <button class="btn" type="button" data-filter="fine arts" data-label="Fine Arts">Fine Arts</button>
+        <button class="btn" type="button" data-filter="RadhaKrishna" data-label="RadhaKrishna">RadhaKrishna</button>
+        <button class="btn" type="button" data-filter="Personal Collection" data-label="Personal Collection">Personal Collection</button>
+      </div>
+
+      <div class="pill-row" id="availabilityPills">
+        <button class="btn active" type="button" data-avail="all">All</button>
+        <button class="btn" type="button" data-avail="sale">For Sale</button>
+        <button class="btn" type="button" data-avail="archive">Archive</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </main>
+
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <img
+        src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80"
+        alt="Artist Portrait"
+        class="artist-photo"
+        loading="lazy"
+      />
+      <div class="about-content">
+        <h2>About the Artist</h2>
+        <p>
+          The artist has a legacy of Mithila painting and inherited this art from great grandmother, grandmother and mother from maternal side. They had received a series of recognition from different nooks and corners of the administration and society. The artist herself is pursuing B.Tech in CSE from South Asian University, New Delhi run by SAARC nations.
+        </p>
+        <p>
+          Every piece is drawn and painted by hand, preserving authentic folk motifs while bringing them into contemporary spaces and wearable art. Feel free to browse the collection or DM me on Instagram (@_kuhu_1607) for custom orders and inquiries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lineage-section" id="lineage">
+    <div class="lineage-inner">
+      <div class="lineage-header">
+        <h2>Family &amp; Lineage</h2>
+        <p>
+          Mithila Art Studio exists because of the women who carried these motifs forward before me—keeping the craft alive at home, in workshops, and across generations.
+        </p>
+      </div>
+
+      <div class="lineage-grid">
+        <article class="lineage-card">
+          <div class="lineage-role">Artist &amp; Mentor</div>
+          <h3>Bandana Jha</h3>
+          <a href="https://www.instagram.com/bandanajha641?avpt=MTAyenQxd29yYjh4NQ==" target="_blank" rel="noopener noreferrer" class="lineage-handle" id="motherInstaLink">@bandanajha641</a>
+          <p>
+            A dedicated Mithila artist and teacher who has carried our family tradition into school and community workshops—including training certified through Mithila Lok Kala Sangam. Her patience with line-work, color balance, and teaching shapes everything I paint.
+          </p>
+          <div class="lineage-actions">
+            <a href="https://umsas.org.in/bhan/products.php?id=112" target="_blank" rel="noopener noreferrer" class="insta-cta">Visit Her BHAN Account</a>
+            <a href="https://www.instagram.com/bandanajha641?avpt=MTAyenQxd29yYjh4NQ==" target="_blank" rel="noopener noreferrer" class="ghost-btn" id="motherInstaBtn">DM My Mother (@bandanajha641)</a>
+          </div>
+        </article>
+
+        <article class="lineage-card">
+          <div class="lineage-role">Matriarch &amp; Heritage</div>
+          <h3>My Nani</h3>
+          <p>
+            The root of our maternal painting lineage—alongside my great-grandmother—whose recognition and devotion to Mithila art anchored our family. Even where she isn't on social media, her stories, rituals, and traditional sensibility live in every Kohbar and Maach piece here.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="commission-section" id="commissions" aria-label="Commissions and Custom Orders">
+    <div class="commission-inner">
+      <div class="commission-header">
+        <h2>Commissions &amp; Custom Orders</h2>
+        <p>
+          Want a custom Kohbar, portrait, framed canvas, or hand-painted saree/dupatta? Here is how custom orders work.
+        </p>
+      </div>
+
+      <div class="commission-grid">
+        <div class="commission-card">
+          <div class="craft-step">Step 01</div>
+          <h3>Share Your Idea</h3>
+          <p>Message your preferred size, colors, theme, or a reference photo via Instagram DM or email.</p>
+        </div>
+        <div class="commission-card">
+          <div class="craft-step">Step 02</div>
+          <h3>Sketch &amp; Quote</h3>
+          <p>We finalize the composition, medium (paper, canvas, or fabric), timeline, and pricing before starting.</p>
+        </div>
+        <div class="commission-card">
+          <div class="craft-step">Step 03</div>
+          <h3>Paint &amp; Deliver</h3>
+          <p>Your piece is hand-painted, shared for preview, safely packed, and dispatched to your address.</p>
+        </div>
+      </div>
+
+      <div class="commission-actions">
+        <a href="https://www.instagram.com/_kuhu_1607/" target="_blank" rel="noopener noreferrer" class="primary-btn">DM on Instagram (@_kuhu_1607)</a>
+        <a href="mailto:anushkajha2025@gmail.com?subject=Custom%20Artwork%20Commission" class="ghost-btn">Email anushkajha2025@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="artModal">
+    <div class="modal-content">
+      <button class="modal-close" type="button" id="modalClose">&times;</button>
+      <img src="" alt="" class="modal-img" id="modalImg" title="Click for full-screen zoom" />
+      <div class="modal-details">
+        <div class="modal-nav-row">
+          <button type="button" class="modal-nav-btn" id="prevArtBtn">&larr; Prev</button>
+          <button type="button" class="modal-nav-btn" id="nextArtBtn">Next &rarr;</button>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <div class="modal-specs" id="modalSpecs"></div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="insta-cta" id="modalInstagram">DM on Instagram (@_kuhu_1607)</a>
+          <button type="button" class="copy-btn" id="copyInquiryBtn">Copy Inquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-label="Full Screen Artwork View">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close Full Screen">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <a
+    href="mailto:anushkajha2025@gmail.com?subject=Artwork%20Inquiry"
+    class="mail-float"
+    aria-label="Email anushkajha2025@gmail.com"
+    title="Email anushkajha2025@gmail.com"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </svg>
+  </a>
+
+  <a
+    href="https://www.instagram.com/_kuhu_1607/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="instagram-float"
+    aria-label="DM on Instagram @_kuhu_1607"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+  </a>
+
+  <footer>
+    <p>&copy; 2026 Mithila Art Studio. All artworks are hand-painted originals.</p>
+  </footer>
+
+  <script>
+    const instagramHandle = "_kuhu_1607";
+    const motherInstagramHandle = "bandanajha641";
+    const motherInstagramUrl = "https://www.instagram.com/bandanajha641?avpt=MTAyenQxd29yYjh4NQ==";
+
+    const artworks = [
+      { title: "Monochrome Maach Raas", categories: ["mithila painting"], featured: false, price: "Rs. 6,000", medium: "Black Ink on Handmade Paper", size: "16 × 20 in", image: "images/maach raas.jpeg", description: "Hand-drawn monochrome Kachni artwork on handmade paper featuring interlocking circular fish motifs and traditional patterned borders." },
+      { title: "Traditional Kohbar Painting", categories: ["mithila painting"], featured: false, price: "Rs. 6,500", medium: "Black & Red Pen on Chart Paper", size: "22 × 30 in", image: "images/Kohbar.jpeg", description: "Traditional Mithila Kohbar artwork made with black and red pen on chart paper, featuring intricate motifs and a detailed border." },
+      { title: "kohbar", categories: ["mithila painting"], featured: false, price: "Rs. 7,500", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/Kohbarcolouful.jpeg", description: "Vibrant Bharni and Kachni Kohbar painting on handmade paper with a central solar motif, lotuses, birds, and traditional borders." },
+      { title: "Ganesha & Elephants Mandala", categories: ["mithila painting"], featured: false, price: "Rs. 4,500", medium: "Black ink on drawing paper", size: "A3 sheet", image: "images/Ganesha & Elephants Mandala.jpeg", description: "Dense monochrome ink composition filled with Mithila-inspired patterns, peacocks, elephants, and Lord Ganesha on an A3 drawing sheet." },      
+      { title: "Hiran", categories: ["mithila painting"], featured: false, price: "Rs. 6,000", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/Kalidas Rachit Abhigyan Shakuntalam me Varnit Hiran.jpeg", description: "Colorful Mithila deer painting on handmade paper inspired by Kalidasa's Abhigyan Shakuntalam, set with lush foliage and lotus borders." },
+      { title: "Maach", categories: ["mithila painting"], featured: false, price: "Rs. 2,000", medium: "Bharni & Kachni on paper", size: "18 × 24 in", image: "images/maachh.jpeg", description: "Crisp red and black Mithila fish artwork on paper framed by fine line-hatching and ornate geometric borders." },
+      { title: "kohbar 2", categories: ["mithila painting"], featured: false, price: "Rs. 7,500", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/kohbar 2.jpeg", description: "Richly detailed colorful Kohbar painting on handmade paper combining sacred Mithila symbols, floral medallions, and finely worked borders." },
+      { title: "peacock", categories: ["fine arts"], featured: false, price: "Rs. 8,500", medium: "Acrylic on canvas", size: "18 × 24 in", image: "images/peacock.jpeg", description: "Large canvas painting of a peacock with deep cobalt and emerald plumage set against a rich dark green backdrop." },
+      { title: "Butterfly", categories: ["personal collection", "fine arts"], featured: false, forSale: false, medium: "Water colour on Paper", size: "A4 size", image: "images/Butterfly.jpeg", description: "Delicate hand-painted butterfly resting on a soft floral stem on paper with gentle color washes and fine ink details." },
+      { title: "Whimsical Ink Landscape", categories: ["personal collection"], featured: false, forSale: false, medium: "Black ink on paper", size: "18 × 24 in", image: "images/Whimsical Ink Landscape.jpeg", description: "Detailed black-ink landscape drawing on paper featuring swirling clouds, a crescent moon, a windmill, sailboats, cottages, and patterned hills." },
+      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 12,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadhaKrishna.jpeg", description: "Our largest canvas painting of Radha and Krishna with a flute against a warm golden-orange halo and floral surround." },
+      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadheKrishna.jpeg", description: "Large canvas painting of Radha and Krishna framed by lush multi-colored leaves and detailed foliage." },
+      { title: "Krishna Flute & Peacock Mandala", categories: ["personal collection", "RadhaKrishna",], featured: false, forSale: false, medium: "Black ink on paper", size: "18 × 24 in", image: "images/Krishna Flute & Peacock Mandala.jpeg", description: "Intricate black-ink drawing on paper combining a Krishna flute, a detailed peacock-feather mandala, and a patterned pouring matki." },
+      { title: "Lotus", categories: ["fine arts"], featured: false, price: "Rs. 8,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/lotus.jpeg", description: "Large canvas painting of luminous golden and pink lotuses with lily pads and gentle water reflections against a deep night-blue background." },
+      { title: "shivaparvati", categories: ["fine arts"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/shivaparvati.jpeg", description: "Large devotional canvas painting of Shiva and Parvati surrounded by leafy branches and traditional motifs." },
+      { title: "kanha", categories: ["personal collection", "RadhaKrishna"], featured: false, forSale: false, medium: "Black ink on paper", size: "Sketchbook page", image: "images/kanha.jpeg", description: "Expressive monochrome ink sketch of young Kanha with a flute—kept in my personal collection." },
+      { title: "Lord Krishna", categories: ["painting", "RadhaKrishna"], featured: false, price: "Rs. 3,500", medium: "Black brushpen on paper", size: "18 × 24 in", image: "images/krishna.jpeg", description: "Bold black-and-white illustration on paper depicting Lord Krishna playing the flute, accented with Devanagari script." },
+      { title: "RadhaKrishna raas mithila painting", categories: ["RadhaKrishna", "mithila painting"], featured: false, price: "Rs. 8,500", medium: "Bharni & Kachni on Canvas", size: "18 × 24 in", image: "images/RadhaKrishnaRaas.jpeg", description: "Large canvas Mithila Raas painting depicting Radha and Krishna at the center surrounded by dancers, flowers, and folk borders." },
+      { title: "RadhaKrishna pen art", categories: ["personal collection", "painting", "RadhaKrishna"], featured: false, forSale: false, medium: "Black marker/pen on paper", size: "18 × 24 in", image: "images/penradhakrishna.jpeg", description: "Intricate black pen art portrait on paper of Radha and Krishna woven with detailed floral and ornamental line-work." },
+      { title: "Peacock water colour", categories: ["personal collection", "fine arts"], featured: false, forSale: false, medium: "watercolour on chart paper", size: "18 × 24 in", image: "images/peacockwater.jpeg", description: "Vibrant blue watercolor peacock study on paper with layered feather detail and delicate blossoms." },
+      { title: "Love O2O", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on paper", size: "A4 size", image: "images/love O2O.jpeg", description: "Soft pencil profile study on paper capturing two figures facing each other with gentle shading and hair detail." },
+      { title: "Crimson Bloom Butterfly", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil and red ink on paper", size: "A4 size", image: "images/Crimson Bloom Butterfly.jpeg", description: "Delicate pencil and red-ink study on paper blending flowing butterfly wings, a four-point star, and botanical lines around a single crimson rose." },
+      { title: "Quiet Gaze", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned sketchbook paper", size: "Sketchbook page", image: "images/Quiet Gaze.jpeg", description: "Expressive pencil sketch on toned sketchbook paper capturing a stylized portrait with a hand resting near the chin." },
+      { title: "still life", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pencil shading on paper", size: "18 × 24 in", image: "images/pencil shading.jpeg", description: "Classic pencil shading still-life study on paper of glass bottles and vessels capturing light, transparency, and shadow." },
+      { title: "Girl", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pen sketch on paper", size: "18 × 24 in", image: "images/girl.jpeg", description: "Expressive fine-line ink drawing on paper of a young woman and a dragonfly with delicate botanical details." },
+      { title: "just a girl", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pen sketch on paper", size: "18 × 24 in", image: "images/just a girl.jpeg", description: "Personal ink drawing of a young woman and a dragonfly with delicate botanical details—kept in my personal collection." },
+      { title: "Anime", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pen sketch on paper", size: "18 × 24 in", image: "images/Anime.jpeg", description: "High-contrast black-and-white anime illustration on paper with bold graphic shadows and stylized details." },
+      { title: "Starlight Kitten", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Starlight Kitten.jpeg", description: "Soft anime-style pencil sketch on toned paper of a starry-eyed girl hugging a smiling kitten—kept in my personal collection." },
+      { title: "Botanical Sketchbook", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Botanical Sketchbook.jpeg", description: "Loose, expressive pencil study of blossoms, stems, and fine sprigs drawn on warm kraft-toned paper." },
+      { title: "Ribbon Reverie", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Ribbon Reverie.jpeg", description: "Shaded toned-paper portrait of a girl with a hair bow and gentle highlights." },
+      { title: "Amber Gaze", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Amber Gaze.jpeg", description: "Close-up pencil portrait on toned paper capturing tousled hair and wide, expressive eyes." },
+      { title: "Masked Wanderer", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Masked Wanderer.jpeg", description: "Toned-paper character study featuring crisp line-work, subtle white highlights, and a patterned face wrap." },
+      { title: "Bunnies & Bucket Hat", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on spiral toned paper", size: "Sketchbook page", image: "images/Bunnies & Bucket Hat.jpeg", description: "Playful pencil drawing on toned paper of a smiling girl in a berry-and-flower hat surrounded by bunnies." },
+      { title: "Tulip Whisper", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Tulip Whisper.jpeg", description: "Quiet side-profile pencil drawing on toned paper of a ribboned girl holding a large tulip." },
+      { title: "Afternoon Straw", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Afternoon Straw.jpeg", description: "Shaded toned-paper portrait of a girl with hair clips and soft studio lighting." },
+      { title: "Ganesha Mandala Study", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on paper", size: "Sketchbook page", image: "images/Ganesha Mandala Study.jpeg", description: "Intricate monochrome pencil composition blending Lord Ganesha, a peacock, lotus motifs, and ornate Mithila-inspired borders." },
+      { title: "Frames & Reflection", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on paper", size: "Sketchbook page", image: "images/Frames & Reflection.jpeg", description: "Delicate pencil portrait on paper of a glasses-wearing subject resting her cheek against her hands." },
+      { title: "Fawn in Ink", categories: ["personal collection"], featured: false, forSale: false, medium: "Black ink on paper", size: "Sketchbook page", image: "images/Fawn in Ink.jpeg", description: "Expressive cross-hatched black-ink study of a spotted fawn resting in tall grass—kept in my personal collection." },
+      { title: "Facing Profiles", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on paper", size: "Sketchbook page", image: "images/Facing Profiles.jpeg", description: "Soft pencil side-profile portrait study capturing two figures facing each other with gentle shading." },
+      { title: "Dorayaki Joy", categories: ["painting", "fine arts"], featured: false, price: "Rs. 6,500", medium: "Color on canvas (glass framed)", size: "60 × 60 cm square", image: "images/Dorayaki Joy.jpeg", description: "Bright, cheerful square canvas illustration of Doraemon enjoying a dorayaki against a soft sky-blue gradient background, finished in a glass frame." },
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const view4Col = document.getElementById("view4Col");
+    const view2Col = document.getElementById("view2Col");
+    const menuToggle = document.getElementById("menuToggle");
+    const navDrawer = document.getElementById("navDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerClose = document.getElementById("drawerClose");
+    const drawerCloseLinks = document.querySelectorAll(".drawer-close-link");
+    const drawerFilterButtons = document.querySelectorAll(".drawer-item[data-filter]");
+    const pillFilterButtons = document.querySelectorAll("#quickFilterPills .btn");
+    const availButtons = document.querySelectorAll("#availabilityPills .btn");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const activeSectionHeading = document.getElementById("activeSectionHeading");
+    const sectionCount = document.getElementById("sectionCount");
+    const artModal = document.getElementById("artModal");
+    const modalClose = document.getElementById("modalClose");
+    const prevArtBtn = document.getElementById("prevArtBtn");
+    const nextArtBtn = document.getElementById("nextArtBtn");
+    const copyInquiryBtn = document.getElementById("copyInquiryBtn");
+    const motherInstaLink = document.getElementById("motherInstaLink");
+    const motherInstaBtn = document.getElementById("motherInstaBtn");
+    const modalImgEl = document.getElementById("modalImg");
+    const lightboxOverlay = document.getElementById("lightboxOverlay");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    let currentFilter = "all";
+    let currentLabel = "All Works";
+    let currentAvail = "all";
+    let currentModalIndex = 0;
+    let visibleIndices = artworks.map((_, i) => i);
+    let searchScrollTimer = null;
+
+    motherInstaLink.textContent = `@${motherInstagramHandle}`;
+    motherInstaLink.href = motherInstagramUrl;
+    motherInstaBtn.textContent = `DM My Mother (@${motherInstagramHandle})`;
+    motherInstaBtn.href = motherInstagramUrl;
+
+    const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    const sunPath = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+
+    function parsePrice(priceStr) {
+      if (!priceStr) return Infinity;
+      const num = Number(String(priceStr).replace(/[^0-9]/g, ""));
+      return Number.isFinite(num) && num > 0 ? num : Infinity;
+    }
+
+    function openDrawer() {
+      navDrawer.classList.add("open");
+      drawerBackdrop.classList.add("open");
+      menuToggle.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+      navDrawer.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    function closeLightbox() {
+      lightboxOverlay.classList.remove("open", "zoomed");
+    }
+
+    menuToggle.addEventListener("click", openDrawer);
+    drawerClose.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    drawerCloseLinks.forEach(link => link.addEventListener("click", closeDrawer));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (lightboxOverlay.classList.contains("open")) {
+          closeLightbox();
+          return;
+        }
+        closeDrawer();
+        artModal.classList.remove("open");
+      }
+      if (artModal.classList.contains("open") && !lightboxOverlay.classList.contains("open")) {
+        if (e.key === "ArrowRight") stepModal(1);
+        if (e.key === "ArrowLeft") stepModal(-1);
+      }
+    });
+
+    function getOrderedIndices() {
+      const indices = artworks.map((_, i) => i);
+      const mode = sortSelect.value;
+      if (mode === "price-asc") {
+        indices.sort((a, b) => parsePrice(artworks[a].price) - parsePrice(artworks[b].price));
+      } else if (mode === "price-desc") {
+        indices.sort((a, b) => {
+          const pa = parsePrice(artworks[a].price);
+          const pb = parsePrice(artworks[b].price);
+          if (pa === Infinity && pb === Infinity) return 0;
+          if (pa === Infinity) return 1;
+          if (pb === Infinity) return -1;
+          return pb - pa;
+        });
+      } else if (mode === "title") {
+        indices.sort((a, b) => artworks[a].title.localeCompare(artworks[b].title));
+      }
+      return indices;
+    }
+
+    function renderGallery() {
+      const query = (searchInput.value || "").trim().toLowerCase();
+      const filter = currentFilter.toLowerCase();
+      const ordered = getOrderedIndices();
+      visibleIndices = [];
+
+      const html = ordered.map((index) => {
+        const art = artworks[index];
+        const cats = Array.isArray(art.categories) ? art.categories : [art.categories];
+        const isArchive = art.forSale === false;
+
+        const matchCat =
+          filter === "all" ||
+          (filter === "featured" ? art.featured === true : cats.some(c => c.toLowerCase() === filter));
+
+        const matchAvail =
+          currentAvail === "all" ||
+          (currentAvail === "sale" && !isArchive) ||
+          (currentAvail === "archive" && isArchive);
+
+        const matchSearch =
+          !query ||
+          art.title.toLowerCase().includes(query) ||
+          art.medium.toLowerCase().includes(query);
+
+        if (!matchCat || !matchAvail || !matchSearch) return "";
+        visibleIndices.push(index);
+
+        const priceText = isArchive ? "Personal Archive" : art.price;
+        return `
+          <div class="art-card" data-index="${index}">
+            <div class="img-frame" id="frame-${index}">
+              <img
+                src="${art.image}"
+                alt="${art.title}"
+                loading="lazy"
+                onerror="document.getElementById('frame-${index}').classList.add('broken')"
+              />
+              <span class="img-missing-note">Image not found:<br/>${art.image}</span>
+            </div>
+            <div class="art-title">${art.title}</div>
+            <div class="art-medium">${art.medium}</div>
+            <div class="art-meta-row">
+              <div class="art-meta">${priceText}</div>
+              ${isArchive ? '<span class="archive-badge">Archive</span>' : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      galleryGrid.innerHTML = html || '<p class="section-sub">No matching works found.</p>';
+
+      galleryGrid.querySelectorAll(".art-card").forEach(card => {
+        card.addEventListener("click", () => openModal(Number(card.dataset.index)));
+      });
+
+      activeSectionHeading.textContent = currentLabel;
+      const count = visibleIndices.length;
+      sectionCount.textContent = `${count} ${count === 1 ? "work" : "works"} in view`;
+    }
+
+    function applyFilter(filterValue, label, shouldScroll = false) {
+      currentFilter = (filterValue || "all").toLowerCase();
+      currentLabel = label || "All Works";
+
+      drawerFilterButtons.forEach(b => {
+        b.classList.toggle("active", b.dataset.filter.toLowerCase() === currentFilter);
+      });
+      pillFilterButtons.forEach(b => {
+        b.classList.toggle("active", b.dataset.filter.toLowerCase() === currentFilter);
+      });
+
+      renderGallery();
+      if (shouldScroll) {
+        document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function openModal(index) {
+      const art = artworks[index];
+      if (!art) return;
+      currentModalIndex = index;
+
+      const isArchive = art.forSale === false;
+      const priceLabel = isArchive ? "Personal Archive (Open to Inquiry)" : art.price;
+      modalImgEl.src = art.image;
+      modalImgEl.alt = art.title;
+      document.getElementById("modalTitle").textContent = art.title;
+      document.getElementById("modalSpecs").textContent = `${art.medium} • ${art.size} • ${priceLabel}`;
+      document.getElementById("modalDesc").textContent = art.description;
+
+      const instaBtn = document.getElementById("modalInstagram");
+      instaBtn.style.display = "inline-block";
+      copyInquiryBtn.style.display = "inline-block";
+      instaBtn.href = `https://www.instagram.com/${instagramHandle}/`;
+      instaBtn.textContent = isArchive
+        ? `Inquire / Commission (@${instagramHandle})`
+        : `DM on Instagram (@${instagramHandle})`;
+      copyInquiryBtn.textContent = "Copy Inquiry";
+
+      artModal.classList.add("open");
+    }
+
+    function stepModal(delta) {
+      if (!visibleIndices.length) return;
+      const pos = visibleIndices.indexOf(currentModalIndex);
+      const nextPos = pos === -1 ? 0 : (pos + delta + visibleIndices.length) % visibleIndices.length;
+      openModal(visibleIndices[nextPos]);
+    }
+
+    modalImgEl.addEventListener("click", () => {
+      if (!modalImgEl.src) return;
+      lightboxImg.src = modalImgEl.src;
+      lightboxImg.alt = modalImgEl.alt;
+      lightboxOverlay.classList.remove("zoomed");
+      lightboxOverlay.classList.add("open");
+    });
+
+    lightboxImg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      lightboxOverlay.classList.toggle("zoomed");
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxOverlay.addEventListener("click", (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+
+    prevArtBtn.addEventListener("click", () => stepModal(-1));
+    nextArtBtn.addEventListener("click", () => stepModal(1));
+
+    copyInquiryBtn.addEventListener("click", async () => {
+      const art = artworks[currentModalIndex];
+      if (!art) return;
+      const text = art.forSale === false
+        ? `Hi! I saw "${art.title}" (${art.medium}) in your archive — is it available or can you make a similar piece?`
+        : `Hi! Interested in "${art.title}" (${art.medium}, ${art.price}) — is it still available?`;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyInquiryBtn.textContent = "Copied!";
+      } catch {
+        copyInquiryBtn.textContent = "Copy failed";
+      }
+      setTimeout(() => { copyInquiryBtn.textContent = "Copy Inquiry"; }, 1800);
+    });
+
+    modalClose.addEventListener("click", () => artModal.classList.remove("open"));
+    artModal.addEventListener("click", (e) => {
+      if (e.target === artModal) artModal.classList.remove("open");
+    });
+
+    document.querySelectorAll(".spotlight-tile").forEach(tile => {
+      tile.addEventListener("click", () => {
+        const targetTitle = tile.dataset.openTitle;
+        const idx = artworks.findIndex(a => a.title === targetTitle);
+        if (idx !== -1) openModal(idx);
+      });
+    });
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      themeIcon.innerHTML = isDark ? moonPath : sunPath;
+    });
+
+    view4Col.addEventListener("click", () => {
+      galleryGrid.classList.remove("two-col");
+      view4Col.classList.add("active");
+      view2Col.classList.remove("active");
+    });
+
+    view2Col.addEventListener("click", () => {
+      galleryGrid.classList.add("two-col");
+      view2Col.classList.add("active");
+      view4Col.classList.remove("active");
+    });
+
+    drawerFilterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.filter, btn.dataset.label, true);
+        closeDrawer();
+      });
+    });
+
+    pillFilterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.filter, btn.dataset.label, false);
+      });
+    });
+
+    availButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentAvail = btn.dataset.avail;
+        availButtons.forEach(b => b.classList.toggle("active", b === btn));
+        renderGallery();
+      });
+    });
+
+    function scrollToGallerySmooth() {
+      const galleryEl = document.getElementById("gallery");
+      if (!galleryEl) return;
+      const targetY = window.scrollY + galleryEl.getBoundingClientRect().top - 90;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
+    }
+
+    searchInput.addEventListener("input", () => {
+      renderGallery();
+      const query = searchInput.value.trim();
+      clearTimeout(searchScrollTimer);
+      if (!query) return;
+      searchScrollTimer = setTimeout(() => {
+        const galleryEl = document.getElementById("gallery");
+        if (!galleryEl) return;
+        const rect = galleryEl.getBoundingClientRect();
+        if (rect.top > 130 || rect.bottom < window.innerHeight * 0.35) {
+          scrollToGallerySmooth();
+        }
+      }, 260);
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        clearTimeout(searchScrollTimer);
+        renderGallery();
+        scrollToGallerySmooth();
+      }
+    });
+
+    sortSelect.addEventListener("change", renderGallery);
+
+    const marqueeTitles = [
+      "Monochrome Maach Raas",
+      "Traditional Kohbar Painting",
+      "RadhaKrishna",
+      "Hiran",
+      "peacock",
+      "Lotus",
+      "shivaparvati",
+      "kohbar 2"
+    ];
+
+    function initCenterZoomMarquee() {
+      const container = document.getElementById("marqueeContainer");
+      const track = document.getElementById("marqueeTrack");
+      if (!container || !track) return;
+
+      const items = Array.from(track.querySelectorAll(".marquee-item"));
+      if (!items.length) return;
+
+      let currentZoomed = null;
+      let zoomTimer = null;
+
+      function updateCenterZoom() {
+        const containerRect = container.getBoundingClientRect();
+        const centerX = containerRect.left + containerRect.width / 2;
+        const threshold = Math.min(115, containerRect.width * 0.14);
+
+        let closestItem = null;
+        let closestDist = Infinity;
+
+        items.forEach(item => {
+          const rect = item.getBoundingClientRect();
+          const itemCenterX = rect.left + rect.width / 2;
+          const dist = Math.abs(itemCenterX - centerX);
+          if (dist < closestDist) {
+            closestDist = dist;
+            closestItem = item;
+          }
+        });
+
+        if (closestItem && closestDist <= threshold && closestItem !== currentZoomed) {
+          if (currentZoomed) currentZoomed.classList.remove("center-zoom");
+          currentZoomed = closestItem;
+          currentZoomed.classList.add("center-zoom");
+
+          clearTimeout(zoomTimer);
+          zoomTimer = setTimeout(() => {
+            if (currentZoomed) {
+              currentZoomed.classList.remove("center-zoom");
+              currentZoomed = null;
+            }
+          }, 2600);
+        }
+      }
+
+      function tick() {
+        updateCenterZoom();
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function renderMarquee() {
+      const track = document.getElementById("marqueeTrack");
+      if (!track) return;
+
+      const selected = artworks
+        .map((art, index) => ({ art, index }))
+        .filter(item => marqueeTitles.includes(item.art.title));
+
+      const loopItems = [...selected, ...selected];
+
+      track.innerHTML = loopItems.map(({ art, index }) => `
+        <div class="marquee-item" data-index="${index}">
+          <img src="${art.image}" alt="${art.title}" />
+          <div class="marquee-item-title">${art.title}</div>
+        </div>
+      `).join("");
+
+      track.querySelectorAll(".marquee-item").forEach(item => {
+        item.addEventListener("click", () => openModal(Number(item.dataset.index)));
+      });
+
+      initCenterZoomMarquee();
+    }
+
+    renderGallery();
+    renderMarquee();
+    const soundToggle = document.getElementById("soundToggle");
+    const soundIcon = document.getElementById("soundIcon");
+    let soundOn = false, audioEl = null, fluteTimer = null, audioCtx = null;
+    const soundOnSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+    const soundOffSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+    function playSoftFluteNote(freq, dur) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audioCtx = audioCtx || new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+      osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
+      filter.type = "lowpass"; filter.frequency.setValueAtTime(920, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.014, now + dur * 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + dur + 0.05);
+    }
+    function startSound() {
+      if (!audioEl) { audioEl = new Audio("audio/ambient.mp3"); audioEl.loop = true; audioEl.volume = 0.2; }
+      audioEl.play().catch(() => {
+        const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33]; // soft C-major airy flute phrase
+        let i = 0;
+        const step = () => { if (!soundOn) return; playSoftFluteNote(notes[i % notes.length], 2.4); i++; fluteTimer = setTimeout(step, 2600); };
+        step();
+      });
+    }
+    function stopSound() { clearTimeout(fluteTimer); fluteTimer = null; if (audioEl && !audioEl.paused) audioEl.pause(); }
+    soundToggle?.addEventListener("click", () => {
+      soundOn = !soundOn; soundToggle.setAttribute("aria-pressed", String(soundOn));
+      soundIcon.innerHTML = soundOn ? soundOnSvg : soundOffSvg;
+      soundOn ? startSound() : stopSound();
+    });
+  </script>
+</body>
+</html>
