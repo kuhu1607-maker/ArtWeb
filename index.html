@@ -1180,16 +1180,17 @@
       color: var(--muted-text);
     }
 
-    /* Soft Glass/Paper Blending */
+    /* Soft Glass/Paper Blending — border-only, warm shadow, no card blur */
     .hero-panel,
     .craft-card,
     .art-card,
     .lineage-card,
     .commission-card,
     .modal-content {
-      border-color: color-mix(in srgb, var(--border-color) 55%, transparent);
-      box-shadow: 0 12px 30px rgba(36, 25, 17, 0.06);
-      backdrop-filter: blur(6px);
+      border: 1px solid rgba(184, 132, 53, 0.22);
+      box-shadow: 0 10px 26px rgba(36, 25, 17, 0.06), 0 0 0 1px rgba(255, 248, 235, 0.45) inset;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
 
     body.dark-mode .hero-panel,
@@ -1198,15 +1199,18 @@
     body.dark-mode .lineage-card,
     body.dark-mode .commission-card,
     body.dark-mode .modal-content {
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(200, 155, 82, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(245, 235, 216, 0.05) inset;
     }
 
     .img-frame {
-      border-color: color-mix(in srgb, var(--border-color) 45%, transparent);
+      border: 1px solid rgba(184, 132, 53, 0.16);
+      box-shadow: inset 0 0 18px rgba(36, 25, 17, 0.06);
     }
 
     .art-card:hover {
-      box-shadow: 0 18px 38px rgba(184, 132, 53, 0.14);
+      border-color: rgba(184, 132, 53, 0.42);
+      box-shadow: 0 14px 30px rgba(184, 132, 53, 0.14);
     }
 
     @media (max-width: 600px) {
@@ -1243,38 +1247,6 @@
       .instagram-float { bottom: 16px; }
       .mail-float { bottom: 70px; }
     }
-    /* Soft Glass/Paper Blending — border-only, warm shadow, no card blur */
-.hero-panel,
-.craft-card,
-.art-card,
-.lineage-card,
-.commission-card,
-.modal-content {
-  border: 1px solid rgba(184, 132, 53, 0.22);
-  box-shadow: 0 10px 26px rgba(36, 25, 17, 0.06), 0 0 0 1px rgba(255, 248, 235, 0.45) inset;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-body.dark-mode .hero-panel,
-body.dark-mode .craft-card,
-body.dark-mode .art-card,
-body.dark-mode .lineage-card,
-body.dark-mode .commission-card,
-body.dark-mode .modal-content {
-  border: 1px solid rgba(200, 155, 82, 0.18);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26), 0 0 0 1px rgba(245, 235, 216, 0.05) inset;
-}
-
-.img-frame {
-  border: 1px solid rgba(184, 132, 53, 0.16);
-  box-shadow: inset 0 0 18px rgba(36, 25, 17, 0.06);
-}
-
-.art-card:hover {
-  border-color: rgba(184, 132, 53, 0.42);
-  box-shadow: 0 14px 30px rgba(184, 132, 53, 0.14);
-}
   </style>
 </head>
 <body class="dark-mode">
@@ -1474,10 +1446,10 @@ body.dark-mode .modal-content {
 
         <article class="lineage-card">
           <div class="lineage-role">Matriarch &amp; Heritage</div>
-          <h3>Kalpana Singh</h3>
-          <h4>My Maternal GrandMother</h4>
+          <h3>Kalpana Jha</h3>
+          <h4>My GrandMother</h4>
           <p>
-            The root of our maternal painting lineage—alongside my great-grandmother—whose recognition and devotion to Mithila art anchored our family. Even where she isn't on social media, her stories, rituals, and traditional sensibility live in every Kohbar and Maach piece here.
+            The root of our maternal painting lineage—alongside my great-grandmother—whose recognition and devotion to Mithila art anchored our family. Her stories, rituals, and traditional sensibility live in every Kohbar and Maach piece here.
           </p>
           <div class="lineage-actions">
             <a href="https://www.facebook.com/share/1Lt8hL44ob/" target="_blank" rel="noopener noreferrer" class="ghost-btn" id="naniFbBtn">Visit Facebook Profile</a>
@@ -1585,37 +1557,37 @@ body.dark-mode .modal-content {
       { title: "Monochrome Maach Raas", categories: ["mithila painting"], featured: false, price: "Rs. 6,000", medium: "Black Ink on Handmade Paper", size: "16 × 20 in", image: "images/maach raas.jpeg", description: "Hand-drawn monochrome Kachni artwork on handmade paper featuring interlocking circular fish motifs and traditional patterned borders." },
       { title: "Traditional Kohbar Painting", categories: ["mithila painting"], featured: false, price: "Rs. 6,500", medium: "Black & Red Pen on Chart Paper", size: "22 × 30 in", image: "images/Kohbar.jpeg", description: "Traditional Mithila Kohbar artwork made with black and red pen on chart paper, featuring intricate motifs and a detailed border." },
       { title: "kohbar", categories: ["mithila painting"], featured: false, price: "Rs. 7,500", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/Kohbarcolouful.jpeg", description: "Vibrant Bharni and Kachni Kohbar painting on handmade paper with a central solar motif, lotuses, birds, and traditional borders." },
-      { title: "Ganesha & Elephants Mandala", categories: ["mithila painting"], featured: false, price: "Rs. 4,500", medium: "Black ink on drawing paper", size: "A3 sheet", image: "images/Ganesha & Elephants Mandala.jpeg", description: "Dense monochrome ink composition filled with Mithila-inspired patterns, peacocks, elephants, and Lord Ganesha on an A3 drawing sheet." },
+      { title: "Ganesha & Elephants Mandala", categories: ["mithila painting"], featured: false, price: "Rs. 4,500", medium: "Black ink on drawing paper", size: "A3 sheet", image: "images/Ganesha & Elephants Mandala.jpg", description: "Dense monochrome ink composition filled with Mithila-inspired patterns, peacocks, elephants, and Lord Ganesha on an A3 drawing sheet." },
       { title: "Hiran", categories: ["mithila painting"], featured: false, price: "Rs. 6,000", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/Kalidas Rachit Abhigyan Shakuntalam me Varnit Hiran.jpeg", description: "Colorful Mithila deer painting on handmade paper inspired by Kalidasa's Abhigyan Shakuntalam, set with lush foliage and lotus borders." },
-      { title: "Maach", categories: ["mithila painting"], featured: false, price: "Rs. 2,000", medium: "Bharni & Kachni on paper", size: "18 × 24 in", image: "images/maachh.jpeg", description: "Crisp red and black Mithila fish artwork on paper framed by fine line-hatching and ornate geometric borders." },
+      { title: "Maach", categories: ["mithila painting"], featured: false, price: "Rs. 2,000", medium: "Bharni & Kachni on paper", size: "18 × 24 in", image: "images/maachh.jpg", description: "Crisp red and black Mithila fish artwork on paper framed by fine line-hatching and ornate geometric borders." },
       { title: "kohbar 2", categories: ["mithila painting"], featured: false, price: "Rs. 7,500", medium: "Bharni & Kachni on Handmade Paper", size: "18 × 24 in", image: "images/kohbar 2.jpeg", description: "Richly detailed colorful Kohbar painting on handmade paper combining sacred Mithila symbols, floral medallions, and finely worked borders." },
       { title: "peacock", categories: ["fine arts"], featured: false, price: "Rs. 8,500", medium: "Acrylic on canvas", size: "18 × 24 in", image: "images/peacock.jpeg", description: "Large canvas painting of a peacock with deep cobalt and emerald plumage set against a rich dark green backdrop." },
       { title: "Butterfly", categories: ["personal collection", "fine arts"], featured: false, forSale: false, medium: "Water colour on Paper", size: "A4 size", image: "images/Butterfly.jpeg", description: "Delicate hand-painted butterfly resting on a soft floral stem on paper with gentle color washes and fine ink details." },
       { title: "Whimsical Ink Landscape", categories: ["personal collection"], featured: false, forSale: false, medium: "Black ink on paper", size: "18 × 24 in", image: "images/Whimsical Ink Landscape.jpeg", description: "Detailed black-ink landscape drawing on paper featuring swirling clouds, a crescent moon, a windmill, sailboats, cottages, and patterned hills." },
-      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 12,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadhaKrishna.jpeg", description: "Our largest canvas painting of Radha and Krishna with a flute against a warm golden-orange halo and floral surround." },
-      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadheKrishna.jpeg", description: "Large canvas painting of Radha and Krishna framed by lush multi-colored leaves and detailed foliage." },
+      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 12,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadhaKrishna.jpg", description: "Our largest canvas painting of Radha and Krishna with a flute against a warm golden-orange halo and floral surround." },
+      { title: "RadhaKrishna", categories: ["fine arts", "RadhaKrishna"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/RadheKrishna.jpg", description: "Large canvas painting of Radha and Krishna framed by lush multi-colored leaves and detailed foliage." },
       { title: "Krishna Flute & Peacock Mandala", categories: ["personal collection", "RadhaKrishna"], featured: false, forSale: false, medium: "Black ink on paper", size: "18 × 24 in", image: "images/Krishna Flute & Peacock Mandala.jpeg", description: "Intricate black-ink drawing on paper combining a Krishna flute, a detailed peacock-feather mandala, and a patterned pouring matki." },
-      { title: "Lotus", categories: ["fine arts"], featured: false, price: "Rs. 8,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/lotus.jpeg", description: "Large canvas painting of luminous golden and pink lotuses with lily pads and gentle water reflections against a deep night-blue background." },
-      { title: "shivaparvati", categories: ["fine arts"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/shivaparvati.jpeg", description: "Large devotional canvas painting of Shiva and Parvati surrounded by leafy branches and traditional motifs." },
+      { title: "Lotus", categories: ["fine arts"], featured: false, price: "Rs. 8,000", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/lotus.jpg", description: "Large canvas painting of luminous golden and pink lotuses with lily pads and gentle water reflections against a deep night-blue background." },
+      { title: "shivaparvati", categories: ["fine arts"], featured: false, price: "Rs. 9,500", medium: "Acrylic on Canvas", size: "18 × 24 in", image: "images/shivaparvati.jpg", description: "Large devotional canvas painting of Shiva and Parvati surrounded by leafy branches and traditional motifs." },
       { title: "kanha", categories: ["personal collection", "RadhaKrishna"], featured: false, forSale: false, medium: "Black ink on paper", size: "Sketchbook page", image: "images/kanha.jpeg", description: "Expressive monochrome ink sketch of young Kanha with a flute—kept in my personal collection." },
       { title: "Lord Krishna", categories: ["painting", "RadhaKrishna"], featured: false, price: "Rs. 3,500", medium: "Black brushpen on paper", size: "18 × 24 in", image: "images/krishna.jpeg", description: "Bold black-and-white illustration on paper depicting Lord Krishna playing the flute, accented with Devanagari script." },
       { title: "RadhaKrishna raas mithila painting", categories: ["RadhaKrishna", "mithila painting"], featured: false, price: "Rs. 8,500", medium: "Bharni & Kachni on Canvas", size: "18 × 24 in", image: "images/RadhaKrishnaRaas.jpeg", description: "Large canvas Mithila Raas painting depicting Radha and Krishna at the center surrounded by dancers, flowers, and folk borders." },
       { title: "RadhaKrishna pen art", categories: ["personal collection", "painting", "RadhaKrishna"], featured: false, forSale: false, medium: "Black marker/pen on paper", size: "18 × 24 in", image: "images/penradhakrishna.jpeg", description: "Intricate black pen art portrait on paper of Radha and Krishna woven with detailed floral and ornamental line-work." },
-      { title: "Peacock water colour", categories: ["personal collection", "fine arts"], featured: false, forSale: false, medium: "watercolour on chart paper", size: "18 × 24 in", image: "images/peacockwater.jpeg", description: "Vibrant blue watercolor peacock study on paper with layered feather detail and delicate blossoms." },
+      { title: "Peacock water colour", categories: ["personal collection", "fine arts"], featured: false, forSale: false, medium: "watercolour on chart paper", size: "18 × 24 in", image: "images/peacockwater.jpg", description: "Vibrant blue watercolor peacock study on paper with layered feather detail and delicate blossoms." },
       { title: "Love O2O", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on paper", size: "A4 size", image: "images/love O2O.jpeg", description: "Soft pencil profile study on paper capturing two figures facing each other with gentle shading and hair detail." },
       { title: "Crimson Bloom Butterfly", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil and red ink on paper", size: "A4 size", image: "images/Crimson Bloom Butterfly.jpeg", description: "Delicate pencil and red-ink study on paper blending flowing butterfly wings, a four-point star, and botanical lines around a single crimson rose." },
       { title: "Quiet Gaze", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned sketchbook paper", size: "Sketchbook page", image: "images/Quiet Gaze.jpeg", description: "Expressive pencil sketch on toned sketchbook paper capturing a stylized portrait with a hand resting near the chin." },
       { title: "still life", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pencil shading on paper", size: "18 × 24 in", image: "images/pencil shading.jpeg", description: "Classic pencil shading still-life study on paper of glass bottles and vessels capturing light, transparency, and shadow." },
       { title: "Girl", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pen sketch on paper", size: "18 × 24 in", image: "images/girl.jpeg", description: "Expressive fine-line ink drawing on paper of a young woman and a dragonfly with delicate botanical details." },
       { title: "just a girl", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pen sketch on paper", size: "18 × 24 in", image: "images/just a girl.jpeg", description: "Personal ink drawing of a young woman and a dragonfly with delicate botanical details—kept in my personal collection." },
-      { title: "Anime", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pen sketch on paper", size: "18 × 24 in", image: "images/Anime.jpeg", description: "High-contrast black-and-white anime illustration on paper with bold graphic shadows and stylized details." },
+      { title: "Anime", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "pen sketch on paper", size: "18 × 24 in", image: "images/Anime.jpg", description: "High-contrast black-and-white anime illustration on paper with bold graphic shadows and stylized details." },
       { title: "Starlight Kitten", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Starlight Kitten.jpeg", description: "Soft anime-style pencil sketch on toned paper of a starry-eyed girl hugging a smiling kitten—kept in my personal collection." },
       { title: "Botanical Sketchbook", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Botanical Sketchbook.jpeg", description: "Loose, expressive pencil study of blossoms, stems, and fine sprigs drawn on warm kraft-toned paper." },
       { title: "Ribbon Reverie", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Ribbon Reverie.jpeg", description: "Shaded toned-paper portrait of a girl with a hair bow and gentle highlights." },
       { title: "Amber Gaze", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Amber Gaze.jpeg", description: "Close-up pencil portrait on toned paper capturing tousled hair and wide, expressive eyes." },
       { title: "Masked Wanderer", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Masked Wanderer.jpeg", description: "Toned-paper character study featuring crisp line-work, subtle white highlights, and a patterned face wrap." },
       { title: "Bunnies & Bucket Hat", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on spiral toned paper", size: "Sketchbook page", image: "images/Bunnies & Bucket Hat.jpeg", description: "Playful pencil drawing on toned paper of a smiling girl in a berry-and-flower hat surrounded by bunnies." },
-      { title: "Tulip Whisper", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Tulip Whisper.jpeg", description: "Quiet side-profile pencil drawing on toned paper of a ribboned girl holding a large tulip." },
+      { title: "Tulip Whisper", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Tulip Whisper.jpg", description: "Quiet side-profile pencil drawing on toned paper of a ribboned girl holding a large tulip." },
       { title: "Afternoon Straw", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on toned paper", size: "Sketchbook page", image: "images/Afternoon Straw.jpeg", description: "Shaded toned-paper portrait of a girl with hair clips and soft studio lighting." },
       { title: "Ganesha Mandala Study", categories: ["personal collection"], featured: false, forSale: false, medium: "Pencil on paper", size: "Sketchbook page", image: "images/Ganesha Mandala Study.jpeg", description: "Intricate monochrome pencil composition blending Lord Ganesha, a peacock, lotus motifs, and ornate Mithila-inspired borders." },
       { title: "Frames & Reflection", categories: ["personal collection", "painting"], featured: false, forSale: false, medium: "Pencil on paper", size: "Sketchbook page", image: "images/Frames & Reflection.jpeg", description: "Delicate pencil portrait on paper of a glasses-wearing subject resting her cheek against her hands." },
