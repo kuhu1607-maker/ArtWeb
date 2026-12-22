@@ -1543,10 +1543,18 @@
       <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
     </svg>
   </a>
+  
 
-  <footer>
-    <p>&copy; 2026 Mithila Art Studio. All artworks are hand-painted originals.</p>
-  </footer>
+  <footer style="display:flex; justify-content:center; align-items:center; gap:0.9rem; flex-wrap:wrap;">
+  <p> 2026 Artvibe and Hue . All artworks are hand-painted originals.</p>
+  <span id="viewCounter" style="display:inline-flex; align-items:center; gap:0.35rem; opacity:0.85;" title="Total page views">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+    <span id="viewCountText">—</span>
+  </span>
+</footer>
 
   <script>
     const instagramHandle = "_kuhu_1607";
@@ -2124,5 +2132,6 @@
       el.textContent = "—";
     })();
   </script>
+
 </body>
 </html>
