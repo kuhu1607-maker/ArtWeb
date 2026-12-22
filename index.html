@@ -2115,25 +2115,32 @@
       soundOn ? startSound() : stopSound();
     });
 
-    (async function loadViewCounter() {
+   (async function loadViewCounter() {
+  const wrap = document.getElementById("viewCounter");
   const el = document.getElementById("viewCountText");
-  if (!el) return;
+  if (!wrap || !el) return;
+
   const key = "artvibe-and-hue-artweb";
-  try {
-    const res = await fetch(`https://api.counterapi.dev/v1/artweb/${key}/up`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    const raw = data?.count ?? data?.value ?? data?.data?.up_count ?? data?.data?.count;
-    const num = typeof raw === "number" ? raw : Number(raw);
-    if (Number.isFinite(num)) {
-      el.textContent = num.toLocaleString("en-IN");
-      return;
-    }
-    throw new Error("Unexpected payload");
-  } catch (err) {
-    console.warn("View counter error:", err);
-    el.textContent = "—";
+  const endpoints = [
+    `https://api.counterapi.dev/v1/artweb/${key}/up`,
+    `https://api.counterapi.dev/v1/artweb/${key}`
+  ];
+
+  for (const url of endpoints) {
+    try {
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) continue;
+      const data = await res.json();
+      const raw = data?.count ?? data?.value ?? data?.up_count ?? data?.data?.count ?? data?.data?.up_count;
+      const num = typeof raw === "number" ? raw : Number(raw);
+      if (Number.isFinite(num)) {
+        el.textContent = num.toLocaleString("en-IN");
+        return;
+      }
+    } catch (_) {}
   }
+
+  wrap.style.display = "none";
 })();
   </script>
 
