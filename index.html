@@ -2116,21 +2116,25 @@
     });
 
     (async function loadViewCounter() {
-      const el = document.getElementById("viewCountText");
-      if (!el) return;
-      const key = "artvibe-and-hue-artweb";
-      try {
-        const res = await fetch(`https://api.counterapi.dev/v1/artweb/${key}/up`);
-        if (!res.ok) throw new Error("Counter unavailable");
-        const data = await res.json();
-        const count = data.count ?? data.value;
-        if (typeof count === "number") {
-          el.textContent = count.toLocaleString("en-IN");
-          return;
-        }
-      } catch (_) {}
-      el.textContent = "—";
-    })();
+  const el = document.getElementById("viewCountText");
+  if (!el) return;
+  const key = "artvibe-and-hue-artweb";
+  try {
+    const res = await fetch(`https://api.counterapi.dev/v1/artweb/${key}/up`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const raw = data?.count ?? data?.value ?? data?.data?.up_count ?? data?.data?.count;
+    const num = typeof raw === "number" ? raw : Number(raw);
+    if (Number.isFinite(num)) {
+      el.textContent = num.toLocaleString("en-IN");
+      return;
+    }
+    throw new Error("Unexpected payload");
+  } catch (err) {
+    console.warn("View counter error:", err);
+    el.textContent = "—";
+  }
+})();
   </script>
 
 </body>
