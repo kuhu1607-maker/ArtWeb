@@ -2106,9 +2106,23 @@
       soundIcon.innerHTML = soundOn ? soundOnSvg : soundOffSvg;
       soundOn ? startSound() : stopSound();
     });
-  </script>
 
-  <script data-goatcounter="https://YOURCODE.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+    (async function loadViewCounter() {
+      const el = document.getElementById("viewCountText");
+      if (!el) return;
+      const key = "artvibe-and-hue-artweb";
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/artweb/${key}/up`);
+        if (!res.ok) throw new Error("Counter unavailable");
+        const data = await res.json();
+        const count = data.count ?? data.value;
+        if (typeof count === "number") {
+          el.textContent = count.toLocaleString("en-IN");
+          return;
+        }
+      } catch (_) {}
+      el.textContent = "—";
+    })();
+  </script>
 </body>
 </html>
