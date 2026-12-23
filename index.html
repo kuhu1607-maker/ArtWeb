@@ -1991,7 +1991,7 @@
     const marqueeTitles = [
       "Monochrome Maach Raas",
       "Stories the River Knows",
-      "RadhaKrishna(The Language of the Flute)",,
+      "RadhaKrishna(The Language of the Flute)",
       "An Ode to the Beloved (RadhaKrishna)",
       "Hiran(Beneath a Thousand Leaves)",
       "A Symphony in Feathers (peacock)",
@@ -2229,6 +2229,20 @@
         stopSound();
       }
     });
+    const viewCountText = document.getElementById("viewCountText");
+    if (viewCountText) {
+      fetch("https://api.counterapi.dev/v1/artvibe-and-hue/views/up")
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          const count = data?.count ?? data?.value;
+          if (typeof count === "number") {
+            viewCountText.textContent = count.toLocaleString();
+          }
+        })
+        .catch(() => {
+          viewCountText.textContent = "—";
+        });
+    }
   </script>
 
 </body>
