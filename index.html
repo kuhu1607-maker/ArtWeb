@@ -2082,66 +2082,153 @@
 
     const soundToggle = document.getElementById("soundToggle");
     const soundIcon = document.getElementById("soundIcon");
-    let soundOn = false, audioEl = null, fluteTimer = null, audioCtx = null;
+    let soundOn = false, peaceTimer = null, audioCtx = null, masterGain = null;
     const soundOnSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
     const soundOffSvg = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
-    function playSoftFluteNote(freq, dur) {
+
+    function ensurePeaceCtx() {
       const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
+      if (!Ctx) return null;
       audioCtx = audioCtx || new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume();
-      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
-      osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
-      filter.type = "lowpass"; filter.frequency.setValueAtTime(920, now);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.014, now + dur * 0.35);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-      osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + dur + 0.05);
-    }
-    function startSound() {
-      if (!audioEl) { audioEl = new Audio("audio/ambient.mp3"); audioEl.loop = true; audioEl.volume = 0.2; }
-      audioEl.play().catch(() => {
-        const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
-        let i = 0;
-        const step = () => { if (!soundOn) return; playSoftFluteNote(notes[i % notes.length], 2.4); i++; fluteTimer = setTimeout(step, 2600); };
-        step();
-      });
-    }
-    function stopSound() { clearTimeout(fluteTimer); fluteTimer = null; if (audioEl && !audioEl.paused) audioEl.pause(); }
-    soundToggle?.addEventListener("click", () => {
-      soundOn = !soundOn; soundToggle.setAttribute("aria-pressed", String(soundOn));
-      soundIcon.innerHTML = soundOn ? soundOnSvg : soundOffSvg;
-      soundOn ? startSound() : stopSound();
-    });
 
-   (async function loadViewCounter() {
-  const wrap = document.getElementById("viewCounter");
-  const el = document.getElementById("viewCountText");
-  if (!wrap || !el) return;
+      if (!masterGain) {
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.72;
 
-  const key = "artvibe-and-hue-artweb";
-  const endpoints = [
-    `https://api.counterapi.dev/v1/artweb/${key}/up`,
-    `https://api.counterapi.dev/v1/artweb/${key}`
-  ];
+        const delay = audioCtx.createDelay(1.4);
+        const fb = audioCtx.createGain();
+        const wet = audioCtx.createGain();
+        const lp = audioCtx.createBiquadFilter();
 
-  for (const url of endpoints) {
-    try {
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) continue;
-      const data = await res.json();
-      const raw = data?.count ?? data?.value ?? data?.up_count ?? data?.data?.count ?? data?.data?.up_count;
-      const num = typeof raw === "number" ? raw : Number(raw);
-      if (Number.isFinite(num)) {
-        el.textContent = num.toLocaleString("en-IN");
-        return;
+        delay.delayTime.value = 0.52;
+        fb.gain.value = 0.34;
+        lp.type = "lowpass";
+        lp.frequency.value = 1550;
+        wet.gain.value = 0.28;
+
+        masterGain.connect(audioCtx.destination);
+        masterGain.connect(delay);
+        delay.connect(fb);
+        fb.connect(lp);
+        lp.connect(delay);
+        delay.connect(wet);
+        wet.connect(audioCtx.destination);
+
+        audioCtx._peaceIn = masterGain;
       }
-    } catch (_) {}
-  }
+      return audioCtx;
+    }
 
-  wrap.style.display = "none";
-})();
+    function playPeaceNote(freq, dur, isPad = false) {
+      const ctx = ensurePeaceCtx();
+      if (!ctx || !soundOn || !freq) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const warm = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      warm.type = "triangle";
+      warm.frequency.setValueAtTime(freq, now);
+      const warmGain = ctx.createGain();
+      warmGain.gain.value = isPad ? 0.14 : 0.08;
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(isPad ? 680 : 1450, now);
+
+      const peak = isPad ? 0.022 : 0.032;
+      const attack = isPad ? 0.55 : 0.16;
+      const release = dur * (isPad ? 1.35 : 1.15);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(peak, now + attack);
+      gain.gain.setValueAtTime(peak * 0.85, now + Math.max(attack + 0.05, dur * 0.65));
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + release);
+
+      osc.connect(filter);
+      warm.connect(warmGain);
+      warmGain.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx._peaceIn);
+
+      osc.start(now);
+      warm.start(now);
+      osc.stop(now + release + 0.12);
+      warm.stop(now + release + 0.12);
+    }
+
+    function startSound() {
+      // Calm, song-like melody over soft warm chords (no harsh dissonant notes)
+      const seq = [
+        [261.63, 2.6, true],  // C4 pad
+        [523.25, 1.1, false], // C5
+        [587.33, 1.1, false], // D5
+        [659.25, 1.6, false], // E5
+        [523.25, 1.4, false], // C5
+
+        [349.23, 2.6, true],  // F4 pad
+        [659.25, 1.1, false], // E5
+        [587.33, 1.1, false], // D5
+        [523.25, 1.5, false], // C5
+        [440.00, 1.4, false], // A4
+
+        [392.00, 2.6, true],  // G4 pad
+        [523.25, 1.1, false], // C5
+        [587.33, 1.1, false], // D5
+        [659.25, 1.5, false], // E5
+        [783.99, 1.6, false], // G5
+
+        [261.63, 2.8, true],  // C4 pad
+        [659.25, 1.2, false], // E5
+        [587.33, 1.1, false], // D5
+        [523.25, 2.1, false], // C5
+        [0,      1.2, false]
+      ];
+
+      let i = 0;
+      const step = () => {
+        if (!soundOn) return;
+        const [freq, dur, isPad] = seq[i % seq.length];
+        playPeaceNote(freq, dur, isPad);
+        i++;
+        peaceTimer = setTimeout(step, isPad ? 900 : dur * 780);
+      };
+      step();
+    }
+
+    function stopSound() {
+      clearTimeout(peaceTimer);
+      peaceTimer = null;
+      if (masterGain && audioCtx) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+      }
+    }
+
+    soundToggle?.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundToggle.setAttribute("aria-pressed", String(soundOn));
+      soundIcon.innerHTML = soundOn ? soundOnSvg : soundOffSvg;
+      if (soundOn) {
+        const ctx = ensurePeaceCtx();
+        if (ctx && masterGain) {
+          const now = ctx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(0.001, now);
+          masterGain.gain.linearRampToValueAtTime(0.72, now + 0.4);
+        }
+        startSound();
+      } else {
+        stopSound();
+      }
+    });
   </script>
 
 </body>
